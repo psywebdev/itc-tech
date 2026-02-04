@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITC - AI Services, Digital & Tech products</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="gambitminilogo.png" type="image/png">
+</head>
+
+<body>
+
+<section class="hero" id="hero-section">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1>Next-Gen AI & Digital Products</h1>
+    <p>Building scalable and secure solutions</p>
+  </div>
+</section>
+
+
+
+  <header class="navbar">
+    <div class="nav-container">
+
+      <button class="search-btn" id="openSearch" aria-label="Search">
+        <img src="https://www.iconpacks.net/icons/1/free-search-icon-957-thumb.png" alt="Search">
+      </button>
+
+      <div class="logo">
+        <img src="itclogo.png" alt="Logo">
+      </div>
+
+      <nav class="nav-links">
+        <a href="#" id="exploreBtn">Explore ITC</a>
+        <a href="#about-section">About</a>
+        <button class="login-btn">Log in</button>
+      </nav>
+
+      <div class="search-panel" id="searchPanel">
+        <div class="search-header">
+          <input type="text" id="searchInput" placeholder="Type to find (e.g. 'AI', 'Gaming', 'Hero')...">
+          <button id="closeSearchBtn" class="close-search-times">&times;</button>
+        </div>
+        <div class="search-results" id="searchResults">
+          <div class="empty-state">Search on page</div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+
+
+
+
+  <br><br>
+
+
+  <section class="about" id="about-section">
+    <h2>About ITC</h2>
+    <div class="about-card">
+      <div class="neon-border"></div>
+      <p>
+        ITC is a leading technology company specializing in AI solutions, digital products, and tech services. Our mission is to empower businesses and individuals through innovative technology that drives growth and efficiency. With a focus on cutting-edge AI, cloud computing, and cybersecurity, we deliver tailored solutions that meet the unique needs of our clients worldwide.
+      </p>
+    </div>
+  </section>
+
+  <section class="ai-strip" id="ai-section">
+    <div class="ai-strip-overlay"></div>
+    <div class="ai-strip-content">
+      Powering Businesses with our Next-gen AI Solutions
+    </div>
+  </section>
+
+  <section class="scroll-text-section" id="partners-section">
+    <div class="scroll-text" id="scroll-text-1"></div>
+    <div class="scroll-text" id="scroll-text-2">
+      Fast. Secure. Reliable.  Fast. Secure. Reliable. Fast. Secure. Reliable. Fast. Secure. Reliable.
+    </div>
+    <div class="scroll-text" id="scroll-text-3"></div>
+    <br>
+    <br>
+    <h1 style="display: flex; justify-content: center; align-items: center; height: 200px;">AI Plans</h1><br>
+      <!-- Elfsight Pricing Table | Untitled Pricing Table -->
+<script src="https://elfsightcdn.com/platform.js" async></script>
+<div class="elfsight-app-679400d3-4ad9-4fd1-85a4-c2e772d22430" data-elfsight-app-lazy></div>
+  </section>
+
+
+
+<br><br><br>
+
+  <div class="menu-overlay" id="menuOverlay">
+    <button class="close-menu" id="closeMenu" aria-label="Close menu">&times;</button>
+    
+    <div class="menu-content">
+      <div class="menu-categories">
+        <div class="category-item" data-target="products">Products</div>
+        <div class="category-item" data-target="services">Services</div>
+        <div class="category-item" data-target="blog">Blog</div>
+        <div class="category-item" data-target="apps">Apps</div>
+        <div class="category-item" data-target="gaming">Gaming</div>
+      </div>
+
+      <div class="menu-links-display" id="menuLinksDisplay">
+      </div>
+    </div>
+  </div>
+
+  <script>
+/* =====================================================
+   1. DATA CONFIG (Menu + Search)
+===================================================== */
+const menuData = {
+  products: ["ITC Quantum Smart Earbuds", "ITC Quantum Smart Bracelet"],
+  services: ["Domains", "Hosting", "Cloud", "Cybersecurity", "Consultations"],
+  blog: ["News", "Social Media", "About ITC"],
+  apps: ["ITC Pay", "Quantorium", "ITC AI", "Gripapp"],
+  gaming: ["Cloud Gaming", "Quantorium", "Marketplace"]
+};
+
+const searchIndex = [
+  { id: 'hero-section', title: 'Home / Hero Section', keywords: 'home hero main start image' },
+  { id: 'about-section', title: 'About ITC', keywords: 'about company info' },
+  { id: 'ai-section', title: 'AI Solutions', keywords: 'ai artificial intelligence' },
+  { id: 'partners-section', title: 'Reliability & Speed', keywords: 'fast secure reliable scroll' },
+  { type: 'menu', title: 'Products', keywords: 'products earbuds bracelet', target: 'products' },
+  { type: 'menu', title: 'Gaming', keywords: 'gaming cloud play', target: 'gaming' },
+  { type: 'menu', title: 'Services', keywords: 'hosting cloud domain', target: 'services' }
+];
+
+/* =====================================================
+   2. GLOBAL ELEMENTS
+===================================================== */
+const navbar = document.querySelector(".navbar");
+const hero = document.querySelector(".hero");
+
+const text1 = document.getElementById("scroll-text-1");
+const text2 = document.getElementById("scroll-text-2");
+const text3 = document.getElementById("scroll-text-3");
+
+let lastScroll = 0;
+
+/* =====================================================
+   3. MAIN SCROLL LOGIC (ALL SCROLL EFFECTS)
+===================================================== */
+window.addEventListener("scroll", () => {
+  const scrollY = window.scrollY;
+  const currentScroll = window.pageYOffset;
+
+  /* --- NAVBAR HIDE / SHOW --- */
+  if (currentScroll > lastScroll && currentScroll > 80) {
+    navbar.classList.add("hidden");
+    searchPanel.classList.remove("active");
+  } else {
+    navbar.classList.remove("hidden");
+  }
+  lastScroll = currentScroll;
+
+
+
+
+
+
+  /* --- RUNNING TEXT --- */
+  if (text1) text1.style.transform = `translateX(${scrollY * 0.25}px)`;
+  if (text2) text2.style.transform = `translateX(${-scrollY * 0.4}px)`;
+  if (text3) text3.style.transform = `translateX(${scrollY * 0.25}px)`;
+});
+
+/* =====================================================
+   4. SEARCH LOGIC
+===================================================== */
+const searchBtn = document.getElementById('openSearch');
+const searchPanel = document.getElementById('searchPanel');
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+const closeSearchBtn = document.getElementById('closeSearchBtn');
+
+function toggleSearch(show) {
+  if (show) {
+    searchPanel.classList.add('active');
+    setTimeout(() => searchInput.focus(), 100);
+  } else {
+    searchPanel.classList.remove('active');
+    searchInput.value = '';
+    searchResults.innerHTML = '<div class="empty-state">Start typing to search...</div>';
+  }
+}
+
+searchBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  toggleSearch(!searchPanel.classList.contains('active'));
+});
+
+closeSearchBtn.addEventListener('click', () => toggleSearch(false));
+
+document.addEventListener('click', (e) => {
+  if (!searchPanel.contains(e.target) && !searchBtn.contains(e.target)) {
+    toggleSearch(false);
+  }
+});
+
+searchInput.addEventListener('input', (e) => {
+  const query = e.target.value.toLowerCase().trim();
+  searchResults.innerHTML = '';
+
+  if (query.length < 2) {
+    searchResults.innerHTML = '<div class="empty-state">Type at least 2 characters...</div>';
+    return;
+  }
+
+  const matches = searchIndex.filter(item =>
+    item.title.toLowerCase().includes(query) ||
+    item.keywords.includes(query)
+  );
+
+  if (!matches.length) {
+    searchResults.innerHTML = '<div class="empty-state">No results found.</div>';
+    return;
+  }
+
+  matches.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'search-result-item';
+    div.innerHTML = `<span>${item.type === 'menu' ? '📂' : '🔍'}</span> ${item.title}`;
+    div.onclick = () => handleResultClick(item);
+    searchResults.appendChild(div);
+  });
+});
+
+function handleResultClick(item) {
+  toggleSearch(false);
+
+  if (item.type === 'menu') {
+    openMenuWithCategory(item.target);
+  } else {
+    const el = document.getElementById(item.id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('highlight-section');
+      setTimeout(() => el.classList.remove('highlight-section'), 1500);
+    }
+  }
+}
+
+/* =====================================================
+   5. MENU LOGIC
+===================================================== */
+const overlay = document.getElementById('menuOverlay');
+const exploreBtn = document.getElementById('exploreBtn');
+const closeMenuBtn = document.getElementById('closeMenu');
+const linksDisplay = document.getElementById('menuLinksDisplay');
+const categoryItems = document.querySelectorAll('.category-item');
+
+function openMenuWithCategory(category = null) {
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+
+  if (category) {
+    const btn = document.querySelector(`.category-item[data-target="${category}"]`);
+    if (btn) btn.click();
+  }
+}
+
+exploreBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  openMenuWithCategory();
+  toggleSearch(false);
+});
+
+closeMenuBtn.addEventListener('click', () => {
+  overlay.classList.remove('active');
+  document.body.style.overflow = '';
+  setTimeout(() => {
+    linksDisplay.innerHTML = '';
+    categoryItems.forEach(i => i.classList.remove('active'));
+  }, 300);
+});
+
+categoryItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const target = item.dataset.target;
+    categoryItems.forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+    linksDisplay.innerHTML = '';
+
+    if (menuData[target]) {
+      menuData[target].forEach((text, i) => {
+        const a = document.createElement('a');
+        a.href = "#";
+        a.className = 'sub-link';
+        a.textContent = text;
+        a.style.animationDelay = `${i * 0.05}s`;
+        linksDisplay.appendChild(a);
+      });
+    }
+  });
+});
+
+
+
+</script>
+
+
+</body>
+</html>
